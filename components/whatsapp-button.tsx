@@ -15,7 +15,7 @@ export function WhatsAppButton() {
     return (
         <>
             {/* Bouton WhatsApp Flottant */}
-            <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3">
+            <div className="fixed bottom-6 right-6 z-[100] flex items-center gap-3">
                 {/* Tooltip animé */}
                 {(isHovered || showTooltip) && (
                     <div className="hidden sm:block animate-in fade-in slide-in-from-right-2 duration-300">
