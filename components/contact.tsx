@@ -15,79 +15,91 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" className="py-12 sm:py-16 md:py-20 px-4 sm:px-6 lg:px-8 bg-muted/30">
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-10 sm:mb-12 md:mb-16">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-3 sm:mb-4 text-balance">Contactez-nous</h2>
-          <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto text-pretty leading-relaxed px-2">
-            Vous avez un projet ? Parlons-en ensemble. Notre équipe est à votre disposition pour répondre à vos
-            questions.
+    <section id="contact" className="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 overflow-hidden bg-background">
+      {/* Dynamic Background Elements */}
+      <div className="absolute inset-0 bg-grid-pattern opacity-40 pointer-events-none"></div>
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[100px] -z-10"></div>
+      <div className="absolute bottom-0 right-0 w-96 h-96 bg-accent/10 rounded-full blur-3xl -z-10 animate-pulse"></div>
+
+      <div className="max-w-7xl mx-auto relative z-10">
+        <div className="text-center mb-16 sm:mb-20">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-semibold mb-6 border border-primary/20">
+            <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+            Parlons de votre Avenir
+          </div>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-6 text-balance">
+            Prêt à <span className="text-gradient">transformer</span> votre entreprise ?
+          </h2>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto text-pretty leading-relaxed">
+            Notre équipe est à votre écoute pour définir ensemble les solutions adaptées à vos ambitions.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
-          <div className="lg:col-span-2 order-2 lg:order-1">
-            <Card className="border-border bg-card hover:shadow-lg transition-shadow duration-300">
-              <CardContent className="p-4 sm:p-6">
-                <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label htmlFor="name" className="block text-sm font-medium text-card-foreground mb-2">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+          {/* Contact Form */}
+          <div className="lg:col-span-7 order-2 lg:order-1">
+            <Card className="glass-card border-0 p-1 bg-gradient-to-br from-white/80 to-white/40 dark:from-black/60 dark:to-black/30">
+              <CardContent className="p-6 sm:p-8">
+                <form onSubmit={handleSubmit} className="space-y-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <label htmlFor="name" className="text-sm font-medium text-foreground ml-1">
                         Nom complet
                       </label>
                       <Input
                         id="name"
                         placeholder="Votre nom"
                         required
-                        className="h-10 sm:h-11 focus:ring-2 focus:ring-primary/20 transition-all"
+                        className="h-12 bg-white/50 border-primary/10 focus:border-primary/50 focus:ring-primary/20 transition-all rounded-xl hover:bg-white/80"
                       />
                     </div>
-                    <div>
-                      <label htmlFor="email" className="block text-sm font-medium text-card-foreground mb-2">
-                        Email
+                    <div className="space-y-2">
+                      <label htmlFor="email" className="text-sm font-medium text-foreground ml-1">
+                        Email professionnel
                       </label>
                       <Input
                         id="email"
                         type="email"
                         placeholder="votre@email.com"
                         required
-                        className="h-10 sm:h-11 focus:ring-2 focus:ring-primary/20 transition-all"
+                        className="h-12 bg-white/50 border-primary/10 focus:border-primary/50 focus:ring-primary/20 transition-all rounded-xl hover:bg-white/80"
                       />
                     </div>
                   </div>
 
-                  <div>
-                    <label htmlFor="phone" className="block text-sm font-medium text-card-foreground mb-2">
-                      Téléphone
-                    </label>
-                    <Input
-                      id="phone"
-                      type="tel"
-                      placeholder="+223 XX XX XX XX"
-                      className="h-10 sm:h-11 focus:ring-2 focus:ring-primary/20 transition-all"
-                    />
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <label htmlFor="phone" className="text-sm font-medium text-foreground ml-1">
+                        Téléphone
+                      </label>
+                      <Input
+                        id="phone"
+                        type="tel"
+                        placeholder="+223 77 55 50 00"
+                        className="h-12 bg-white/50 border-primary/10 focus:border-primary/50 focus:ring-primary/20 transition-all rounded-xl hover:bg-white/80"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <label htmlFor="service" className="text-sm font-medium text-foreground ml-1">
+                        Sujet
+                      </label>
+                      <Input
+                        id="service"
+                        placeholder="Ex: Audit, Formation..."
+                        className="h-12 bg-white/50 border-primary/10 focus:border-primary/50 focus:ring-primary/20 transition-all rounded-xl hover:bg-white/80"
+                      />
+                    </div>
                   </div>
 
-                  <div>
-                    <label htmlFor="service" className="block text-sm font-medium text-card-foreground mb-2">
-                      Service souhaité
-                    </label>
-                    <Input
-                      id="service"
-                      placeholder="Ex: Comptabilité, Formation..."
-                      className="h-10 sm:h-11 focus:ring-2 focus:ring-primary/20 transition-all"
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="message" className="block text-sm font-medium text-card-foreground mb-2">
-                      Message
+                  <div className="space-y-2">
+                    <label htmlFor="message" className="text-sm font-medium text-foreground ml-1">
+                      Votre message
                     </label>
                     <Textarea
                       id="message"
-                      placeholder="Décrivez votre projet ou vos besoins..."
-                      rows={5}
-                      className="resize-none focus:ring-2 focus:ring-primary/20 transition-all"
+                      placeholder="Comment pouvons-nous vous aider ?"
+                      rows={6}
+                      className="resize-none bg-white/50 border-primary/10 focus:border-primary/50 focus:ring-primary/20 transition-all rounded-xl hover:bg-white/80"
                       required
                     />
                   </div>
@@ -95,57 +107,75 @@ export function Contact() {
                   <Button
                     type="submit"
                     size="lg"
-                    className="shine-effect w-full bg-primary text-primary-foreground hover:bg-primary/90 h-11 sm:h-12 text-sm sm:text-base shadow-lg hover:shadow-xl group"
+                    className="w-full bg-primary text-white hover:bg-primary/90 h-14 text-base font-semibold shadow-xl shadow-primary/20 hover:shadow-2xl hover:shadow-primary/30 rounded-xl transition-all duration-300 transform hover:-translate-y-1 shine-effect"
                   >
-                    <span className="group-hover:scale-105 transition-transform inline-block">Envoyer le message</span>
+                    Envoyer ma demande
                   </Button>
                 </form>
               </CardContent>
             </Card>
           </div>
 
-          <div className="space-y-4 sm:space-y-6 order-1 lg:order-2">
-            <Card className="border-border bg-card hover:shadow-lg hover:scale-105 transition-all duration-300 group cursor-pointer">
-              <CardContent className="p-4 sm:p-6">
-                <div className="flex items-start gap-3 sm:gap-4">
-                  <div className="w-10 h-10 rounded-lg bg-primary/10 group-hover:bg-primary/20 flex items-center justify-center flex-shrink-0 transition-all duration-300 group-hover:scale-110">
-                    <Phone className="h-5 w-5 text-primary group-hover:rotate-12 transition-transform duration-300" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-card-foreground mb-1 text-sm sm:text-base group-hover:text-primary transition-colors">Téléphone</h3>
-                    <p className="text-muted-foreground text-sm sm:text-base">+223 XX XX XX XX</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+          {/* Contact Info Cards */}
+          <div className="lg:col-span-5 space-y-6 order-1 lg:order-2 flex flex-col justify-center">
+            <div className="relative">
+              <div className="absolute -left-6 top-10 w-1 h-32 bg-gradient-to-b from-primary to-accent rounded-full"></div>
 
-            <Card className="border-border bg-card hover:shadow-lg hover:scale-105 transition-all duration-300 group cursor-pointer">
-              <CardContent className="p-4 sm:p-6">
-                <div className="flex items-start gap-3 sm:gap-4">
-                  <div className="w-10 h-10 rounded-lg bg-primary/10 group-hover:bg-primary/20 flex items-center justify-center flex-shrink-0 transition-all duration-300 group-hover:scale-110">
-                    <Mail className="h-5 w-5 text-primary group-hover:rotate-12 transition-transform duration-300" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-card-foreground mb-1 text-sm sm:text-base group-hover:text-primary transition-colors">Email</h3>
-                    <p className="text-muted-foreground text-sm sm:text-base break-all">contact@2aconsulting.ml</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+              <h3 className="text-2xl font-bold mb-8 pl-4">Nos Coordonnées</h3>
 
-            <Card className="border-border bg-card hover:shadow-lg hover:scale-105 transition-all duration-300 group cursor-pointer">
-              <CardContent className="p-4 sm:p-6">
-                <div className="flex items-start gap-3 sm:gap-4">
-                  <div className="w-10 h-10 rounded-lg bg-primary/10 group-hover:bg-primary/20 flex items-center justify-center flex-shrink-0 transition-all duration-300 group-hover:scale-110">
-                    <MapPin className="h-5 w-5 text-primary group-hover:rotate-12 transition-transform duration-300" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-card-foreground mb-1 text-sm sm:text-base group-hover:text-primary transition-colors">Adresse</h3>
-                    <p className="text-muted-foreground text-sm sm:text-base">Bamako, Mali</p>
+              <div className="space-y-5">
+                <Card className="glass-card border-0 hover-lift group cursor-pointer overflow-hidden">
+                  <div className="absolute inset-0 bg-gradient-to-r from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                  <CardContent className="p-5 flex items-center gap-5 relative z-10">
+                    <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors duration-300 shadow-sm">
+                      <Phone className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <p className="text-sm font-medium text-muted-foreground mb-1">Appelez-nous</p>
+                      <p className="text-lg font-bold text-foreground group-hover:text-primary transition-colors">+223 77 55 50 00</p>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="glass-card border-0 hover-lift group cursor-pointer overflow-hidden">
+                  <div className="absolute inset-0 bg-gradient-to-r from-accent/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                  <CardContent className="p-5 flex items-center gap-5 relative z-10">
+                    <div className="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center text-accent-foreground group-hover:bg-accent group-hover:text-white transition-colors duration-300 shadow-sm">
+                      <Mail className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <p className="text-sm font-medium text-muted-foreground mb-1">Écrivez-nous</p>
+                      <p className="text-lg font-bold text-foreground group-hover:text-accent transition-colors">contact@2aconsulting.ml</p>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="glass-card border-0 hover-lift group cursor-pointer overflow-hidden">
+                  <div className="absolute inset-0 bg-gradient-to-r from-purple-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                  <CardContent className="p-5 flex items-center gap-5 relative z-10">
+                    <div className="w-12 h-12 rounded-full bg-purple-500/10 flex items-center justify-center text-purple-600 group-hover:bg-purple-600 group-hover:text-white transition-colors duration-300 shadow-sm">
+                      <MapPin className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <p className="text-sm font-medium text-muted-foreground mb-1">Rendez-nous visite</p>
+                      <p className="text-lg font-bold text-foreground">Bamako, Mali</p>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              {/* Placeholder Map or Visual */}
+              <div className="mt-8 rounded-2xl overflow-hidden h-48 w-full relative shadow-lg group">
+                <div className="absolute inset-0 bg-gray-900/10 z-10 group-hover:bg-transparent transition-colors"></div>
+                <img src="/modern-african-office-professionals-consulting.jpg" alt="Map Location Placeholder" className="w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition-all duration-500 transform group-hover:scale-110" />
+                <div className="absolute inset-0 flex items-center justify-center z-20 pointer-events-none">
+                  <div className="px-4 py-2 bg-white/90 backdrop-blur-md rounded-full text-xs font-bold shadow-sm flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                    Bureaux ouverts
                   </div>
                 </div>
-              </CardContent>
-            </Card>
+              </div>
+            </div>
           </div>
         </div>
       </div>

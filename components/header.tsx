@@ -8,12 +8,12 @@ export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
+    <header className="fixed top-0 left-0 right-0 z-50 glass transition-all duration-300 border-b border-primary/5">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-14 sm:h-16">
           <div className="flex items-center">
-            <a href="#" className="text-lg sm:text-xl md:text-2xl font-bold text-primary">
-              2A Consulting
+            <a href="#" className="flex items-center gap-2">
+              <img src="/logo.jpg" alt="2A Consulting Mali" className="h-10 sm:h-12 w-auto object-contain" />
             </a>
           </div>
 

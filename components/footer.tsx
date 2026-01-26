@@ -4,7 +4,11 @@ export function Footer() {
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 mb-6 sm:mb-8">
           <div className="sm:col-span-2">
-            <h3 className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4">2A Consulting Mali</h3>
+            <div className="flex items-center gap-2 mb-4">
+              <div className="bg-white p-2 rounded-lg inline-block">
+                <img src="/logo.jpg" alt="2A Consulting Mali" className="h-12 w-auto object-contain" />
+              </div>
+            </div>
             <p className="text-background/80 leading-relaxed text-sm sm:text-base">
               Votre partenaire de confiance pour le développement et la croissance de votre entreprise au Mali.
             </p>
